@@ -11,6 +11,7 @@ export default function CommandPalette({
   onToggleTheme,
   onOpenProject,
   onOpenAdmin,
+  isAdmin,
   onSelectStack,
   onCopyEmail,
 }) {
@@ -33,13 +34,17 @@ export default function CommandPalette({
         hint: 'Theme',
         action: onToggleTheme,
       },
-      {
-        id: 'open-admin',
-        group: 'CMS',
-        label: 'Open Live Admin Studio (Zero-Downtime Updates)',
-        hint: 'Admin',
-        action: onOpenAdmin,
-      },
+      ...(isAdmin
+        ? [
+            {
+              id: 'open-admin',
+              group: 'CMS',
+              label: 'Open Live Admin Studio (Zero-Downtime Updates)',
+              hint: 'Admin',
+              action: onOpenAdmin,
+            },
+          ]
+        : []),
       {
         id: 'copy-email',
         group: 'Contact',
@@ -74,7 +79,7 @@ export default function CommandPalette({
         item.group.toLowerCase().includes(q) ||
         item.hint.toLowerCase().includes(q)
     );
-  }, [lens, onCopyEmail, onLensChange, onOpenAdmin, onOpenProject, onSelectStack, onToggleTheme, projects, query, theme]);
+  }, [isAdmin, lens, onCopyEmail, onLensChange, onOpenAdmin, onOpenProject, onSelectStack, onToggleTheme, projects, query, theme]);
 
   useEffect(() => {
     if (!isOpen) return;

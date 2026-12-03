@@ -1,5 +1,5 @@
 import React from 'react';
-import { FiBriefcase, FiCommand, FiLock, FiMoon, FiSun, FiTerminal, FiUnlock, FiUserCheck } from 'react-icons/fi';
+import { FiBriefcase, FiCommand, FiMoon, FiSun, FiTerminal, FiUnlock, FiUserCheck } from 'react-icons/fi';
 
 export default function TopBar({
   profile,
@@ -74,14 +74,16 @@ export default function TopBar({
             {theme === 'dark' ? <FiSun size={15} /> : <FiMoon size={15} />}
           </button>
 
-          <button
-            type="button"
-            className={`cc-btn ${isAdmin ? 'cc-btn-admin-active' : ''}`}
-            onClick={onOpenAdmin}
-          >
-            {isAdmin ? <FiUnlock size={14} /> : <FiLock size={14} />}
-            <span>{isAdmin ? 'Admin Studio' : 'Admin'}</span>
-          </button>
+          {isAdmin && (
+            <button
+              type="button"
+              className="cc-btn cc-btn-admin-active"
+              onClick={onOpenAdmin}
+            >
+              <FiUnlock size={14} />
+              <span>Admin Studio</span>
+            </button>
+          )}
         </div>
       </div>
     </header>

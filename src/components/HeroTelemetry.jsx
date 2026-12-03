@@ -1,18 +1,56 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { FiArrowRight, FiCopy, FiGithub, FiLinkedin } from 'react-icons/fi';
 import profilePic from '../assets/Vimal.jpg';
 
-export default function HeroTelemetry({ profile, lens, projects, onCopyEmail }) {
+const ADMIN_TRIGGER_CLICKS = 5;
+const ADMIN_TRIGGER_WINDOW_MS = 2500;
+
+export default function HeroTelemetry({ profile, lens, projects, onCopyEmail, onSecretAdminTrigger }) {
   const bio = lens === 'freelance' ? profile.bioFreelance : profile.bioRecruiter;
   const tagline = lens === 'freelance' ? profile.taglineFreelance : profile.taglineRecruiter;
   const ds = profile.dsWorkspace || { visible: true, title: 'Data Science Lab', statusBadge: 'Updating Live', entries: [] };
   const publishedDsCount = (ds.entries || []).filter((item) => item.status !== 'draft').length;
 
+  const clickStateRef = useRef({ count: 0, timerId: null });
+
+  useEffect(() => {
+    const state = clickStateRef.current;
+    return () => {
+      if (state.timerId) clearTimeout(state.timerId);
+    };
+  }, []);
+
+  function handleAvatarClick() {
+    if (!onSecretAdminTrigger) return;
+    const state = clickStateRef.current;
+    if (state.timerId) clearTimeout(state.timerId);
+
+    state.count += 1;
+    if (state.count >= ADMIN_TRIGGER_CLICKS) {
+      state.count = 0;
+      state.timerId = null;
+      onSecretAdminTrigger();
+      return;
+    }
+
+    state.timerId = setTimeout(() => {
+      state.count = 0;
+      state.timerId = null;
+    }, ADMIN_TRIGGER_WINDOW_MS);
+  }
+
   return (
     <section id="overview" className="cc-hero-card">
       <div className="cc-hero-top">
         <div className="cc-hero-identity">
-          <img src={profilePic} alt={profile.name} className="cc-avatar" />
+          <img
+            src={profilePic}
+            alt={profile.name}
+            className="cc-avatar"
+            onClick={handleAvatarClick}
+            draggable={false}
+            style={{ userSelect: 'none' }}
+          />
           <div>
             <div className="cc-status-badge">
               <span className="cc-dot" />

@@ -156,6 +156,10 @@ export default function App() {
             lens={lens}
             projects={projects}
             onCopyEmail={handleCopyEmail}
+            onSecretAdminTrigger={() => {
+              setAdminTab('projects');
+              setAdminOpen(true);
+            }}
           />
 
           <ProjectsBoard
@@ -230,6 +234,7 @@ export default function App() {
           onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
           onOpenProject={setSelectedProject}
           onOpenAdmin={() => setAdminOpen(true)}
+          isAdmin={isAdmin}
           onSelectStack={setActiveStack}
           onCopyEmail={handleCopyEmail}
         />

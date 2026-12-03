@@ -1,6 +1,3 @@
-import { createPostgresStore } from './dbPg.js';
-import { createSqliteStore } from './dbSqlite.js';
-
 let storePromise = null;
 let activeStore = null;
 
@@ -9,7 +6,14 @@ async function getStore() {
   if (!storePromise) {
     storePromise = (async () => {
       const dbUrl = (process.env.DATABASE_URL || '').trim();
-      const store = dbUrl ? createPostgresStore(dbUrl) : createSqliteStore();
+      let store;
+      if (dbUrl) {
+        const { createPostgresStore } = await import('./dbPg.js');
+        store = createPostgresStore(dbUrl);
+      } else {
+        const { createSqliteStore } = await import('./dbSqlite.js');
+        store = createSqliteStore();
+      }
       await store.init();
       activeStore = store;
       return store;
